@@ -312,6 +312,12 @@ cat << 'EOF_KB' > "$HOME/.config/xfce4/xfconf/xfce-perchannel-xml/xfce4-keyboard
       <property name="F4" type="string" value="/usr/local/bin/flowork-launchpad"/>
       <property name="&lt;Alt&gt;F1" type="string" value="xfce4-popup-whiskermenu"/>
       <property name="&lt;Primary&gt;&lt;Alt&gt;Delete" type="string" value="flowork-power-menu"/>
+      <property name="XF86MonBrightnessUp" type="string" value="/usr/local/bin/flowork-brightness up"/>
+      <property name="XF86MonBrightnessDown" type="string" value="/usr/local/bin/flowork-brightness down"/>
+      <property name="XF86AudioRaiseVolume" type="string" value="pactl set-sink-volume @DEFAULT_SINK@ +5%"/>
+      <property name="XF86AudioLowerVolume" type="string" value="pactl set-sink-volume @DEFAULT_SINK@ -5%"/>
+      <property name="XF86AudioMute" type="string" value="pactl set-sink-mute @DEFAULT_SINK@ toggle"/>
+      <property name="XF86AudioMicMute" type="string" value="pactl set-source-mute @DEFAULT_SOURCE@ toggle"/>
     </property>
   </property>
   <property name="xfwm4" type="empty">
@@ -665,11 +671,13 @@ if command -v xfconf-query >/dev/null 2>&1; then
   xfconf-query -c xfce4-panel -p /plugins/plugin-2 -n -t string -s "launcher" 2>/dev/null || true
   xfconf-query -c xfce4-panel -p /plugins/plugin-2/items -s "flowork-screenshot.desktop" -a 2>/dev/null || true
 
-  # Audio Keyboard Shortcuts
+  # Audio & Brightness Keyboard Shortcuts
   xfconf-query -c xfce4-keyboard-shortcuts -p /commands/custom/XF86AudioRaiseVolume -n -t string -s "pactl set-sink-volume @DEFAULT_SINK@ +5%" 2>/dev/null || true
   xfconf-query -c xfce4-keyboard-shortcuts -p /commands/custom/XF86AudioLowerVolume -n -t string -s "pactl set-sink-volume @DEFAULT_SINK@ -5%" 2>/dev/null || true
   xfconf-query -c xfce4-keyboard-shortcuts -p /commands/custom/XF86AudioMute -n -t string -s "pactl set-sink-mute @DEFAULT_SINK@ toggle" 2>/dev/null || true
   xfconf-query -c xfce4-keyboard-shortcuts -p /commands/custom/XF86AudioMicMute -n -t string -s "pactl set-source-mute @DEFAULT_SOURCE@ toggle" 2>/dev/null || true
+  xfconf-query -c xfce4-keyboard-shortcuts -p /commands/custom/XF86MonBrightnessUp -n -t string -s "/usr/local/bin/flowork-brightness up" 2>/dev/null || true
+  xfconf-query -c xfce4-keyboard-shortcuts -p /commands/custom/XF86MonBrightnessDown -n -t string -s "/usr/local/bin/flowork-brightness down" 2>/dev/null || true
 fi
 
 # Nemo Desktop & Disk Visibility (Show C:, D:, E:, USB, Network Shares on Desktop)
@@ -685,6 +693,10 @@ if [ -d "/run/live" ] || [ "$USER" = "flowork" ] || [ "$USER" = "live" ]; then
     cp -f "$FLOWORK_OS_ROOT/connector/data/vault.clean.json" "$FLOWORK_OS_ROOT/connector/data/vault.json" 2>/dev/null || true
     chmod 600 "$FLOWORK_OS_ROOT/connector/data/vault.json" 2>/dev/null || true
   fi
+fi
+
+if command -v xfsettingsd >/dev/null 2>&1 && ! pgrep -f "xfsettingsd" >/dev/null 2>&1; then
+  nohup xfsettingsd --daemon --disable-wm-check </dev/null >/dev/null 2>&1 & disown
 fi
 
 if command -v xfce4-panel >/dev/null 2>&1 && ! pgrep -f "xfce4-panel" >/dev/null 2>&1; then

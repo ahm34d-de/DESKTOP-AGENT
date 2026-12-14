@@ -33,7 +33,6 @@ EXCLUDED_FILE_NAMES = {
 }
 
 EXCLUDED_DIR_PATHS = {
-    "core/apps/Telegram",
     "core/connector/data",
     "core/iso-builder/output",
     "core/iso-builder/work",

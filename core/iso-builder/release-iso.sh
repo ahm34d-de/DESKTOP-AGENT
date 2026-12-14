@@ -90,7 +90,7 @@ while [ $# -gt 0 ]; do
     esac
 done
 
-if [ -z "$TAG" ] || [[ ! "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+([.-][A-Za-z0-9.]+)?$ ]]; then
+if [ -z "$TAG" ] || [[ ! "$TAG" =~ ^(RILIS-)?([vV]\.?)?[0-9]+\.[0-9]+(\.[0-9]+)?([.-][A-Za-z0-9.]+)?$ ]]; then
     echo -e "${RED}[ERROR] Version tag required in format vX.Y.Z (got '${TAG}').${RESET}" >&2
     exit 1
 fi
@@ -100,8 +100,8 @@ if [ ! -f "$ISO_PATH" ]; then
     exit 1
 fi
 
-VER="${TAG#v}"
-ISO_PREFIX="flowork-os-${TAG}-amd64.iso"
+VER=$(echo "${TAG}" | sed -E 's/^(RILIS-)?([vV]\.?)?//')
+ISO_PREFIX="flowork-os-v${VER}-amd64.iso"
 WORK_DIR="/var/tmp/flowork-release-${TAG}"
 CURL_CFG=""
 

@@ -1,0 +1,17 @@
+#!/usr/bin/env python3
+# ==============================================================================
+# FLOWORK OS - SOVEREIGN NITRO PURGE COCKPIT SHIM
+# Recovery shim: source .py was lost, bytecode survives in __pycache__.
+# Loads the original CircularNitroPurgeWidget module from cached bytecode.
+# ==============================================================================
+import os
+import runpy
+import sys
+
+PYC = "/opt/floworkos/bin/__pycache__/flowork-nitro-purgecpython-312.pyc"
+
+if not os.path.exists(PYC):
+    sys.stderr.write("flowork-nitro-purge: FATAL - bytecode cache missing: %s\n" % PYC)
+    sys.exit(1)
+
+runpy.run_path(PYC, run_name="__main__")

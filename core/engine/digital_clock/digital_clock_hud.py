@@ -144,6 +144,24 @@ class SovereignDigitalClockHUD(Gtk.Window):
         self.queue_draw()
         return True
 
+    def get_battery_info(self):
+        for p in ['/sys/class/power_supply/BAT1', '/sys/class/power_supply/BAT0']:
+            cap_f = os.path.join(p, 'capacity')
+            if os.path.exists(cap_f):
+                try:
+                    with open(cap_f, 'r') as f:
+                        cap = f.read().strip()
+                    stat_f = os.path.join(p, 'status')
+                    stat = ""
+                    if os.path.exists(stat_f):
+                        with open(stat_f, 'r') as f:
+                            stat = f.read().strip().lower()
+                    icon = "⚡" if "charging" in stat else "🔋"
+                    return f"{icon} {cap}%"
+                except Exception:
+                    pass
+        return None
+
     def _on_draw(self, widget, cr: cairo.Context):
         cr.set_operator(cairo.OPERATOR_SOURCE)
         cr.set_source_rgba(0, 0, 0, 0)
@@ -163,7 +181,11 @@ class SovereignDigitalClockHUD(Gtk.Window):
 
         day_name = DAYS_ID[now.tm_wday]
         month_name = MONTHS_ID[now.tm_mon - 1]
-        date_str = f"{day_name}, {now.tm_mday} {month_name} {now.tm_year}"
+        bat_info = self.get_battery_info()
+        if bat_info:
+            date_str = f"{day_name}, {now.tm_mday} {month_name} {now.tm_year}   •   {bat_info}"
+        else:
+            date_str = f"{day_name}, {now.tm_mday} {month_name} {now.tm_year}"
 
         # -------------------------------------------------------------
         # 1. Main Digital Clock Typography

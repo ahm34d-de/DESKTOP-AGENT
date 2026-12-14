@@ -192,7 +192,6 @@ PROTECTED_PREFIXES = (
     "core/system/manifest.json",
     "core/runtime/",
     "core/iso-builder/work/",
-    "core/apps/Telegram/",
     "core/iso-builder/output/",
     "iso-builder/work/",
     "iso-builder/output/",
@@ -578,7 +577,6 @@ raw = subprocess.check_output(
     ["git", "-C", stage_dir, "ls-files", "--modified", "--deleted", "--others", "--exclude-standard", "-z"]
 )
 paths = raw.decode("utf-8", errors="surrogateescape").split("\0")
-batch = []
 for path in paths:
     protected = any(path == prefix.rstrip("/") or path.startswith(prefix) for prefix in protected_prefixes)
     if not path or not path.startswith(managed_roots) or is_excluded_repo_path(path) or protected:
@@ -587,12 +585,11 @@ for path in paths:
     if not os.path.exists(target_abs) and not os.path.islink(target_abs):
         subprocess.run(["git", "-C", stage_dir, "rm", "-f", "--ignore-unmatch", "--", path], check=False)
     else:
-        batch.append(path)
-        if len(batch) >= 500:
-            subprocess.run(["git", "-C", stage_dir, "add", "-A", "--"] + batch, check=True)
-            batch = []
-if batch:
-    subprocess.run(["git", "-C", stage_dir, "add", "-A", "--"] + batch, check=True)
+        target_abs = os.path.join(stage_dir, path)
+    if not os.path.exists(target_abs) and not os.path.islink(target_abs):
+        subprocess.run(["git", "-C", stage_dir, "rm", "-f", "--ignore-unmatch", "--", path], check=False)
+    else:
+        subprocess.run(["git", "-C", stage_dir, "add", "-A", "--", path], check=True)
 PYEOF
 then
     echo -e "${RED}[ERROR] Failed to stage policy-approved files.${RESET}" >&2
