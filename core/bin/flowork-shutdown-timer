@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+# Flowork OS — Sovereign Shutdown Timer Binary Dispatcher
+# Route CLI calls or toggle left Cyber Wing module
+
+if [ "$#" -gt 0 ]; then
+    exec /usr/bin/python3 /opt/floworkos/engine/shutdown_timer/shutdown_timer.py "$@"
+else
+    # Mutual exclusion: Trending bloom and Timer occupy Left Cyber Wing space. Collapse Trending.
+    SOCK_HUD="${XDG_RUNTIME_DIR:-/run/user/$(id -u)}/flowork_reactor_hud.sock"
+    if [ -S "$SOCK_HUD" ]; then
+        python3 -c "import socket; s = socket.socket(socket.AF_UNIX, socket.SOCK_STREAM); s.connect('$SOCK_HUD'); s.sendall(b'close trending'); s.close()" 2>/dev/null || true
+    fi
+    exec /usr/bin/python3 /opt/floworkos/engine/orbital_reactor/cyber_wing.py toggle left timer
+fi

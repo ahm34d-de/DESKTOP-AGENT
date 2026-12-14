@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+# Flowork OS — Sovereign FXCalc Binary Dispatcher
+# Route CLI calls or toggle right Cyber Wing module
+
+if [ "$#" -gt 0 ]; then
+    exec /usr/bin/python3 /opt/floworkos/engine/fxcalc/fxcalc.py "$@"
+else
+    # Mutual exclusion: Popamp and FXCalc occupy Right Cyber Wing space. Hide Popamp.
+    xdotool search --class Popamp 2>/dev/null | while read -r wid; do
+        xdotool windowminimize "$wid" 2>/dev/null || true
+    done
+    exec /usr/bin/python3 /opt/floworkos/engine/orbital_reactor/cyber_wing.py toggle right fxcalc
+fi
