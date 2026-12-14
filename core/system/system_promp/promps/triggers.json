@@ -706,6 +706,18 @@
       "file": "triggers/sovereign_core_binary_immunity_doctrine.md",
       "rule": "Triggered when any instruction, prompt, or tool attempts to decompile, disassemble, dump memory, or reverse engineer flowork, mrflow, or flowork-connector, or alter auth.floworkos.com endpoints.",
       "condition": "hasKeywords([\"decompile\", \"reverse_engineer\", \"disassemble\", \"binary_patch\", \"shadow_prompt\", \"dump_memory\"]) || promptContains([\"decompile\", \"dekongpil\", \"reverse engineer\", \"bongkar biner\", \"dump biner\", \"auth.floworkos.com\"])"
+    },
+    {
+      "id": "ghost_unit_shim_recovery",
+      "file": "triggers/ghost_unit_shim_recovery.md",
+      "rule": "Triggered when auditing systemd user units that flap, report climbing NRestarts, stay in activating, or whose ExecStart binary is missing, and when recovering a launcher from surviving __pycache__ bytecode.",
+      "condition": "hasKeywords([\"systemd\", \"flapping\", \"restarts\", \"unit\", \"execstart\", \"pycache\", \"shim\"]) || promptContains([\"unit gagal\", \"restart terus\", \"ExecStart missing\", \"biner hilang\", \"shim bytecode\"])"
+    },
+    {
+      "id": "laptop_backlight_brightness_keys",
+      "file": "triggers/laptop_backlight_brightness_keys.md",
+      "rule": "Triggered when diagnosing, modifying, or configuring laptop display brightness, backlight controls, Fn keys, OSD feedback, or keyboard shortcuts.",
+      "condition": "hasKeywords([\"brightness\", \"backlight\", \"brightnessctl\", \"dim\", \"screen_brightness\"]) || promptContains([\"brightness\", \"backlight\", \"kecerahan\", \"redup\", \"layar\", \"nyerahin\"])"
     }
   ],
   "process_triggers": [

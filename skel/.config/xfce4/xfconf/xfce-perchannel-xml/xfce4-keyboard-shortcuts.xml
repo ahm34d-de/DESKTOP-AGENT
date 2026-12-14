@@ -43,6 +43,8 @@
       <property name="XF86AudioLowerVolume" type="string" value="pactl set-sink-volume @DEFAULT_SINK@ -5%"/>
       <property name="XF86AudioMute" type="string" value="pactl set-sink-mute @DEFAULT_SINK@ toggle"/>
       <property name="XF86AudioMicMute" type="string" value="pactl set-source-mute @DEFAULT_SOURCE@ toggle"/>
+      <property name="XF86MonBrightnessUp" type="string" value="/usr/local/bin/flowork-brightness up"/>
+      <property name="XF86MonBrightnessDown" type="string" value="/usr/local/bin/flowork-brightness down"/>
     </property>
   </property>
   <property name="xfwm4" type="empty">

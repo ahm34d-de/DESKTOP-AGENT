@@ -1,0 +1,15 @@
+[Unit]
+Description=Flowork OS Sovereign Hardware Hotkey Listener
+After=systemd-udevd.service graphical.target
+
+[Service]
+Type=simple
+ExecStart=/opt/floworkos/bin/flowork-hotkeyd
+Restart=always
+RestartSec=2
+Environment="DISPLAY=:0"
+Environment="XAUTHORITY=/home/mrflow/.Xauthority"
+Environment="DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1001/bus"
+
+[Install]
+WantedBy=multi-user.target
