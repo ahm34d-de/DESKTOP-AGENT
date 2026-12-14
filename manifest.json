@@ -1,19 +1,19 @@
 {
   "format_version": "1.1",
-  "generated_at": "2026-12-14T06:56:48Z",
+  "generated_at": "2026-12-14T07:17:09Z",
   "version": "1.0.0",
-  "manifest_id": "ed0f5b0b0063dd08a1069e0c5759d1c90ec06f46f173a6f20337de02a3dd4f69",
-  "commit": "f8a6952fd160948ff4dc6707259e149e4f43b42d",
+  "manifest_id": "a419e6634a8c750ee03a0a5805a6c66b64a66f366b7d3110bdc9113212175620",
+  "commit": "2464a95c1206ffa02ce4c436469e9a88c3dd7edc",
   "branch": "main",
   "repository": "https://github.com/flowork-os/AI-Operating-System-AI-OS-.git",
   "raw_base_url": "https://raw.githubusercontent.com/flowork-os/AI-Operating-System-AI-OS-/main",
   "total_files": 24063,
   "total_symlinks": 184,
-  "total_bytes": 909532780,
+  "total_bytes": 909517944,
   "files": {
     "core/README.md": {
-      "sha256": "a2c2117ede9fa4c1468d925a4d86a2559aa62ed90324b50463151096ab02f82a",
-      "size": 29510,
+      "sha256": "c7121ba539987cbc0bf2280050d53059dafa76c55bf378bfde576ad22db75e8c",
+      "size": 14674,
       "mode": "664",
       "target": "/opt/floworkos/README.md"
     },
@@ -130338,7 +130338,7 @@
       "target": "/opt/floworkos/connector/config/settings.json"
     },
     "core/connector/config/models.json": {
-      "sha256": "5fb1bbe79f20f5ab8e8bcc6be095de3ca66c2c9077a1d8d9cc314abb74d175c1",
+      "sha256": "084330caa07302759c6428f0682c0ff413e07b782db08d5f6350ae8f09a2e4db",
       "size": 11452,
       "mode": "664",
       "target": "/opt/floworkos/connector/config/models.json"
